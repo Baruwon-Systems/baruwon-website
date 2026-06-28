@@ -10,6 +10,9 @@ const inquiryFields = [
   "Timeline and decision owner",
 ];
 
+const contactEmail = "contact@baruwonsystems.com";
+const contactHref = `mailto:${contactEmail}?subject=Baruwon%20Systems%20inquiry`;
+
 export function Contact() {
   return (
     <>
@@ -27,8 +30,23 @@ export function Contact() {
               want to improve. Baruwon Systems can help shape a practical first
               engagement.
             </p>
+            <div className="mt-6 rounded-md border border-brand-line bg-brand-paper p-4">
+              <p className="text-sm font-semibold text-brand-ink">
+                Working public email
+              </p>
+              <a
+                className="mt-2 inline-block text-lg font-semibold text-brand-teal underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-teal"
+                href={`mailto:${contactEmail}`}
+              >
+                {contactEmail}
+              </a>
+              <p className="mt-2 text-sm leading-6 text-brand-muted">
+                The live site points visitors to this working email for direct
+                inquiries.
+              </p>
+            </div>
             <div className="mt-8">
-              <Button href="mailto:hello@baruwonsystems.com?subject=Baruwon%20Systems%20inquiry">
+              <Button href={contactHref}>
                 Email Baruwon Systems
               </Button>
             </div>
@@ -110,11 +128,11 @@ export function Contact() {
             />
           </label>
           <p className="text-sm leading-6 text-brand-muted" id="contact-form-note">
-            For the MVP, the primary contact action is email. These fields show
-            the intake structure for the future connected form.
+            For the MVP, the primary contact action is email at {contactEmail}.
+            These fields show the intake structure for a future connected form.
           </p>
           <div>
-            <Button href="mailto:hello@baruwonsystems.com?subject=Baruwon%20Systems%20inquiry">
+            <Button href={contactHref}>
               Send inquiry by email
             </Button>
           </div>
