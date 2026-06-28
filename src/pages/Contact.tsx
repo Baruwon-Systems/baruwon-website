@@ -32,7 +32,7 @@ export function Contact() {
             </p>
             <div className="mt-6 rounded-md border border-brand-line bg-brand-paper p-4">
               <p className="text-sm font-semibold text-brand-ink">
-                Working public email
+                Direct email
               </p>
               <a
                 className="mt-2 inline-block text-lg font-semibold text-brand-teal underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-teal"
@@ -41,8 +41,8 @@ export function Contact() {
                 {contactEmail}
               </a>
               <p className="mt-2 text-sm leading-6 text-brand-muted">
-                The live site points visitors to this working email for direct
-                inquiries.
+                For project inquiries, workflow reviews, or internal AI system
+                discussions, email Baruwon Systems directly.
               </p>
             </div>
             <div className="mt-8">
