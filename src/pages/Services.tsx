@@ -1,34 +1,87 @@
 import { Button } from "../components/Button";
 import { Section } from "../components/Section";
 
-const services = [
+const serviceCategories = [
   {
-    title: "Internal AI tools",
-    body: "Custom assistants and workflow surfaces for teams that need AI inside controlled business processes.",
+    category: "1. Consulting Services",
+    description: "Advisory engagements to help your team map processes and prepare for internal AI pilot projects.",
+    items: [
+      {
+        title: "AI Discovery Consultation",
+        price: "$150",
+        billing: "One-time payment",
+        outcome: "Identify priority manual bottlenecks, construct an initial AI readiness scorecard, and map source document assets.",
+        agents: ["Research Agent", "Discovery Agent"]
+      },
+      {
+        title: "AI Workflow Assessment",
+        price: "$750",
+        billing: "One-time payment",
+        outcome: "Deep-dive mapping of one business process, outlining requirements, risk analysis, and presenting a concrete RAG/Automation pilot blueprint.",
+        agents: ["Process Analysis Agent", "Requirements Agent", "Risk/Feasibility Agent", "Report Agent"]
+      }
+    ]
   },
   {
-    title: "Workflow automation",
-    body: "Automation design for routing, summarization, drafting, review packets, status updates, and repetitive handoffs.",
+    category: "2. Implementation Services",
+    description: "Constrained deployment pilots delivering active internal AI interfaces integrated into your operations.",
+    items: [
+      {
+        title: "Internal RAG Pilot",
+        price: "$2,500",
+        billing: "50% deposit, 50% completion",
+        outcome: "A secure search and assistant interface connected to 1 document library source. Grounded, citation-backed answers with strict refusal rules.",
+        agents: ["Document Ingestion Agent", "Retrieval Agent", "Answer Agent", "Citation/QA Agent", "Admin/Monitoring Agent"]
+      },
+      {
+        title: "AI Sales/Reporting Automation Pilot",
+        price: "$2,000",
+        billing: "50% deposit, 50% completion",
+        outcome: "A document processing pipeline (e.g. RFQ intake, website crawlers, business analysis, and deterministic report generation).",
+        agents: ["Lead/Intake Agent", "Analysis Agent", "Report Generator", "Proposal Agent", "QA Agent"]
+      }
+    ]
   },
   {
-    title: "Enterprise knowledge systems",
-    body: "Knowledge architecture, retrieval design, and source governance for searchable internal information.",
+    category: "3. Managed Services",
+    description: "Ongoing operations, analytics, tuning, and monitoring of active client agent systems.",
+    items: [
+      {
+        title: "Monthly Support and Maintenance",
+        price: "$250/month",
+        billing: "Subscription",
+        outcome: "System uptime monitoring, API endpoint validation, minor prompt tuning, and standard error resolution.",
+        agents: ["Monitoring Agent", "Support Triage Agent", "Incident Agent"]
+      },
+      {
+        title: "Enhanced Support and Optimization",
+        price: "$500/month",
+        billing: "Subscription",
+        outcome: "Includes monthly audit logs review, deep query logs analytics, advanced prompt/embedding tuning, and priority resolution SLA.",
+        agents: ["Monitoring Agent", "Support Triage Agent", "Incident Agent", "Optimization Agent"]
+      }
+    ]
   },
   {
-    title: "Secure document intelligence",
-    body: "Document processing patterns that help teams extract, compare, summarize, and review business documents.",
-  },
-  {
-    title: "Practical AI consulting",
-    body: "Roadmaps, pilots, operating models, and implementation guidance for responsible internal AI adoption.",
-  },
-];
-
-const process = [
-  "Map the workflow and source landscape",
-  "Design a narrow pilot with clear review points",
-  "Build and test with real operating examples",
-  "Harden permissions, maintenance, and rollout practices",
+    category: "4. Custom Development",
+    description: "Tailored agent engineering and integrations designed for unique organization workflows.",
+    items: [
+      {
+        title: "Custom AI Automation Project",
+        price: "Starting at $3,500",
+        billing: "Custom invoice with milestones",
+        outcome: "End-to-end custom multi-agent team configured to operate complex client workflows and legacy software integrations.",
+        agents: ["Orchestrator Agent", "Task-Specific Sub-Agents"]
+      },
+      {
+        title: "Additional Development Block",
+        price: "$900",
+        billing: "Prepaid one-time (10 Hours)",
+        outcome: "10-hour engineering block for feature updates, database expansions, system extensions, and custom API adjustments.",
+        agents: ["Engineering Agent", "Testing Agent", "Documentation Agent"]
+      }
+    ]
+  }
 ];
 
 export function Services() {
@@ -37,64 +90,79 @@ export function Services() {
       <Section variant="surface">
         <div className="max-w-4xl">
           <p className="mb-4 text-sm font-semibold uppercase text-brand-teal">
-            Services
+            Pricing & Services Catalog
           </p>
           <h1 className="text-4xl font-semibold text-brand-ink sm:text-5xl">
-            AI systems design for internal tools, knowledge, and operations.
+            Clean service structures mapped to practical AI agents.
           </h1>
           <p className="mt-6 text-lg leading-8 text-brand-muted">
-            Baruwon Systems helps teams move from scattered AI experiments to
-            reliable internal systems with defined sources, controls, ownership,
-            and clear business use.
+            We list our business outcomes and scope constraints transparently. Below is our 
+            aligned pricing catalog detailing which internal agents power each project tier.
           </p>
         </div>
       </Section>
 
-      <Section
-        description="Services can be delivered as focused pilots, implementation projects, or advisory support for teams building internal AI capabilities."
-        eyebrow="Capabilities"
-        title="Focused support for enterprise AI implementation."
-      >
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {services.map((service) => (
-            <article
-              className="rounded-md border border-brand-line bg-white p-6"
-              key={service.title}
-            >
-              <h2 className="text-xl font-semibold text-brand-ink">
-                {service.title}
-              </h2>
-              <p className="mt-3 text-sm leading-6 text-brand-muted">
-                {service.body}
-              </p>
-            </article>
-          ))}
-        </div>
-      </Section>
+      {serviceCategories.map((cat) => (
+        <Section
+          key={cat.category}
+          eyebrow="Taxonomy Category"
+          title={cat.category}
+          description={cat.description}
+          variant="soft"
+        >
+          <div className="grid gap-6 md:grid-cols-2">
+            {cat.items.map((item) => (
+              <article
+                className="flex flex-col justify-between rounded-lg border border-brand-line bg-white p-6 shadow-sm hover:shadow-md transition-shadow duration-200"
+                key={item.title}
+              >
+                <div>
+                  <div className="flex items-baseline justify-between border-b border-brand-line pb-4">
+                    <h3 className="text-xl font-semibold text-brand-ink">
+                      {item.title}
+                    </h3>
+                    <div className="text-right">
+                      <p className="text-2xl font-bold text-brand-teal">{item.price}</p>
+                      <p className="text-xs text-brand-muted uppercase font-medium">{item.billing}</p>
+                    </div>
+                  </div>
+                  
+                  <div className="mt-4">
+                    <h4 className="text-xs font-semibold text-brand-teal uppercase tracking-wider">Business Outcome & Scope</h4>
+                    <p className="mt-1 text-sm leading-relaxed text-brand-muted">
+                      {item.outcome}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-brand-line">
+                  <h4 className="text-xs font-semibold text-brand-teal uppercase tracking-wider mb-2">Delivery Agents Included</h4>
+                  <div className="flex flex-wrap gap-1.5">
+                    {item.agents.map((agent) => (
+                      <span 
+                        key={agent}
+                        className="inline-flex items-center rounded-md bg-brand-paper px-2 py-1 text-xs font-medium text-brand-ink border border-brand-line"
+                      >
+                        {agent}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </Section>
+      ))}
 
       <Section
-        description="A practical engagement starts small enough to validate, but structured enough to become part of the business if it works."
-        eyebrow="Delivery model"
-        title="From discovery to a controlled pilot."
-        variant="soft"
+        description="Every pilot engagement is constrained to one clear workflow and document library. This allows us to deliver high precision and reliable human-in-the-loop review points."
+        eyebrow="Scope Guarantee"
+        title="Ready to get started?"
+        variant="surface"
       >
-        <div className="grid gap-4 md:grid-cols-4">
-          {process.map((step, index) => (
-            <div
-              className="rounded-md border border-brand-line bg-white p-5"
-              key={step}
-            >
-              <p className="text-sm font-semibold text-brand-teal">
-                Step {index + 1}
-              </p>
-              <p className="mt-3 text-sm font-semibold leading-6 text-brand-ink">
-                {step}
-              </p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-10">
-          <Button to="/contact">Plan an AI systems pilot</Button>
+        <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+          <Button to="/contact">Request a Discovery Session</Button>
+          <Button to="/about" variant="secondary">Learn About Our Principles</Button>
         </div>
       </Section>
     </>
