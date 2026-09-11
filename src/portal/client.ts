@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import { readAuthCallback } from "./auth-callback";
 
 const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined;
@@ -21,6 +22,12 @@ function validOrigin(value: string) {
 }
 
 export const portalConfigured = !!(url && key && apiBase && validOrigin(url) && validOrigin(apiBase) && isPublicKey(key));
+// Capture the flow before the SDK removes its URL fragment. This also routes
+// default Site URL callbacks at / to the portal before BrowserRouter mounts.
+export const authCallback = readAuthCallback(window.location);
+if (portalConfigured && authCallback.redirectPath) {
+  window.history.replaceState(null, "", authCallback.redirectPath);
+}
 export const supabase = portalConfigured ? createClient(url!, key!, {
   auth: { storage: window.sessionStorage, detectSessionInUrl: true, flowType: "implicit" },
 }) : null;
@@ -36,7 +43,12 @@ export async function api<T>(path: string, options: RequestInit = {}): Promise<T
   const headers = new Headers(options.headers);
   headers.set("Authorization", `Bearer ${token}`);
   if (options.body && !(options.body instanceof FormData)) headers.set("Content-Type", "application/json");
-  const response = await fetch(`${apiBase}/api/portal${path}`, { ...options, headers, cache: "no-store" });
+  let response: Response;
+  try {
+    response = await fetch(`${apiBase}/api/portal${path}`, { ...options, headers, cache: "no-store" });
+  } catch {
+    throw new PortalError("You are signed in. The workspace service is currently unavailable. Please try again shortly.", 503);
+  }
   const body = await response.json().catch(() => ({}));
   if (!response.ok) throw new PortalError(typeof body.detail === "string" ? body.detail : "The request could not be completed.", response.status);
   return body as T;

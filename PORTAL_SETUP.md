@@ -24,3 +24,30 @@ The UI accepts TXT/MD/CSV documents; the first version has one account per compa
 workspace. AI/provider access and storage require the separately hosted API; this
 static website alone does not run client workspaces. Client sessions are stored in
 sessionStorage. Responses and sources render as text, never untrusted HTML.
+
+## Local invitation and password setup
+
+For the initial owner setup, run `npm run dev -- --host 127.0.0.1 --port 3000 --strictPort`.
+The local portal is `http://localhost:3000/portal`. The local API origin must match:
+`PORTAL_WEB_ORIGIN=http://localhost:3000` in the ignored backend `.env.portal`.
+This is a local development step; the public portal still needs deployment.
+
+Supabase's default Site URL is `http://localhost:3000`. If an invitation redirects
+there while the website is stopped, the browser shows a connection error even if
+the invitation token was already accepted by Supabase. Start the website, then
+reload the same failed tab to let the SDK consume its existing session fragment.
+Do not copy the token-bearing URL into logs or messages. If the link has expired,
+use the portal's Forgot password flow to request another link.
+
+The portal now routes authentication callbacks from `/` to `/portal`, preserving
+the fragment on the same origin. Invitation and password-recovery sessions present
+a password form with confirmation. The SDK processes tokens; the app does not
+decode them or send them to the workspace API. After saving, the account can sign
+in with email/password. Workspace access still requires its separate owner approval.
+
+In Supabase Authentication > URL Configuration, allow the exact local callback
+`http://localhost:3000/portal`. When the public portal is deployed, replace the
+default Site URL with `https://www.baruwonsystems.com/portal` and allow that exact
+callback. See [Supabase redirect configuration](https://supabase.com/docs/guides/auth/redirect-urls).
+`npm run test:auth` runs synthetic regression cases for invitations, recovery,
+verification callbacks, normal navigation, and expired links without sending emails.

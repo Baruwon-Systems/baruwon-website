@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "test:auth": "node --experimental-strip-types --test tests/auth-callback.test.mjs",
     "dev": "vite",
     "dev:host": "vite --host 0.0.0.0",
     "build": "tsc --noEmit && vite build",

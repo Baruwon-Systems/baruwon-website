@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { Session } from "@supabase/supabase-js";
-import { api, supabase, portalConfigured, PortalError, type Profile, type Workspace, type Document, type Answer } from "../portal/client";
+import { api, supabase, portalConfigured, authCallback, PortalError, type Profile, type Workspace, type Document, type Answer } from "../portal/client";
+import type { PasswordMode } from "../portal/auth-callback";
 import "../portal/portal.css";
 
 const callback = () => `${window.location.origin}/portal`;
@@ -12,7 +13,8 @@ export function Portal() {
   const [profile, setProfile] = useState<Profile | null>(null);
   const accountId = useRef("");
   const [error, setError] = useState("");
-  const [recovery, setRecovery] = useState(window.location.hash.includes("type=recovery"));
+  const [passwordMode, setPasswordMode] = useState<PasswordMode>(authCallback.passwordMode);
+  const [accountNotice, setAccountNotice] = useState("");
 
   async function refresh() {
     const requestedAccount = accountId.current;
@@ -31,7 +33,8 @@ export function Portal() {
       if (accountId.current !== (next?.user.id ?? "")) setProfile(null);
       accountId.current = next?.user.id ?? "";
       setSession(next); setStarting(false);
-      if (event === "PASSWORD_RECOVERY") setRecovery(true);
+      if (event === "PASSWORD_RECOVERY") setPasswordMode("recovery");
+      if (event === "SIGNED_OUT") { setPasswordMode(null); setAccountNotice(""); }
       if (!next) setProfile(null);
     });
     void supabase.auth.getSession().then(({ data, error }) => {
@@ -42,7 +45,7 @@ export function Portal() {
     return () => subscription.unsubscribe();
   }, []);
 
-  useEffect(() => { if (session) void refresh(); }, [session?.user.id]);
+  useEffect(() => { if (session && !passwordMode) void refresh(); }, [session?.user.id, passwordMode]);
 
   return <section className="portal mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
     <div className="portal-heading"><div><p className="portal-eyebrow">CLIENT PORTAL</p>
@@ -53,10 +56,15 @@ export function Portal() {
         if (result.error) setError(result.error.message);
       }}>Sign out</button>}
     </div>
+    {accountNotice && <p className="portal-notice" role="status">{accountNotice}</p>}
+    {!session && (authCallback.errorMessage || error) && <p className="portal-notice" role="alert">{authCallback.errorMessage || error}</p>}
     {!portalConfigured ? <div className="portal-card"><h2>Client access is being prepared</h2>
       <p>We’re finishing the sign-in setup. For access, contact <a href="mailto:contact@baruwonsystems.com">contact@baruwonsystems.com</a>.</p></div>
     : starting ? <p role="status">Loading your account…</p>
-    : recovery && session ? <PasswordRecovery done={() => { setRecovery(false); window.history.replaceState(null, "", "/portal"); }} />
+    : passwordMode && session ? <PasswordSetup mode={passwordMode} email={session.user.email ?? "your account"} done={() => {
+      setPasswordMode(null); setAccountNotice("Password saved. Your account is ready to sign in with email and password.");
+      window.history.replaceState(null, "", "/portal");
+    }} />
     : !session ? <AuthForm />
     : <>
       {error && <div className="portal-notice" role="alert">{error} <button onClick={refresh}>Try again</button></div>}
@@ -123,16 +131,21 @@ function AuthForm() {
   </aside></div>;
 }
 
-function PasswordRecovery({ done }: { done: () => void }) {
+function PasswordSetup({ mode, email, done }: { mode: Exclude<PasswordMode, null>; email: string; done: () => void }) {
   const [password, setPassword] = useState("");
+  const [confirmation, setConfirmation] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   return <form className="portal-card" onSubmit={async e => {
     e.preventDefault(); setBusy(true); setError("");
+    if (password !== confirmation) { setError("The passwords do not match."); setBusy(false); return; }
     try { const { error } = await supabase!.auth.updateUser({ password }); if (error) throw error; done(); }
     catch (e) { setError(message(e)); } finally { setBusy(false); }
-  }}><h2>Choose a new password</h2><label>New password<input type="password" autoComplete="new-password" required minLength={12} maxLength={128} value={password} onChange={e => setPassword(e.target.value)} /></label>
-    <button disabled={busy}>Update password</button>{error && <p role="alert">{error}</p>}</form>;
+  }}><h2>{mode === "invite" ? "Accept your invitation" : "Choose a new password"}</h2>
+    <p>{email}</p><p className="portal-muted">{mode === "invite" ? "Your invitation has been verified. Set a password to finish your account setup." : "Choose a password with at least 12 characters."}</p>
+    <label>New password<input type="password" autoComplete="new-password" required minLength={12} maxLength={128} value={password} onChange={e => setPassword(e.target.value)} /></label>
+    <label>Confirm password<input type="password" autoComplete="new-password" required minLength={12} maxLength={128} value={confirmation} onChange={e => setConfirmation(e.target.value)} /></label>
+    <button disabled={busy}>{busy ? "Saving…" : mode === "invite" ? "Set password" : "Update password"}</button>{error && <p role="alert">{error}</p>}</form>;
 }
 
 function WorkspaceRequest({ onSaved }: { onSaved: () => Promise<void> }) {
