@@ -5,6 +5,7 @@ dev-server*.log
 .env.*
 !.env.example
 !.env.production.example
+!.env.portal.example
 .env.local
 .DS_Store
 *.local

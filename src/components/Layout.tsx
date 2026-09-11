@@ -12,6 +12,7 @@ const navItems = [
   { label: "Workflow Automation", path: "/ai-workflow-automation" },
   { label: "About", path: "/about" },
   { label: "Contact", path: "/contact" },
+  { label: "Client sign in", path: "/portal" },
 ];
 
 function navClass({ isActive }: { isActive: boolean }) {
@@ -58,7 +59,7 @@ export function Layout() {
           </Link>
 
           <div className="hidden items-center gap-1 lg:flex">
-            {navItems.map((item) => (
+            {navItems.filter((item) => item.path !== "/portal").map((item) => (
               <NavLink className={navClass} key={item.path} to={item.path}>
                 {item.label}
               </NavLink>
@@ -66,8 +67,8 @@ export function Layout() {
           </div>
 
           <div className="hidden lg:block">
-            <Button to="/contact" variant="secondary">
-              Start a conversation
+            <Button to="/portal" variant="secondary">
+              Client sign in
             </Button>
           </div>
 

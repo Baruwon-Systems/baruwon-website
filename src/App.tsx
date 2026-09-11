@@ -8,6 +8,7 @@ import { InternalAiKnowledgeAssistant } from "./pages/InternalAiKnowledgeAssista
 import { NotFound } from "./pages/NotFound";
 import { Services } from "./pages/Services";
 import { WorkflowAutomation } from "./pages/WorkflowAutomation";
+import { Portal } from "./pages/Portal";
 
 const pageTitles: Record<string, string> = {
   "/": "Secure Internal AI Systems",
@@ -16,6 +17,7 @@ const pageTitles: Record<string, string> = {
   "/ai-workflow-automation": "AI Workflow Automation",
   "/about": "About",
   "/contact": "Contact",
+  "/portal": "Client portal",
 };
 
 function RouteEffects() {
@@ -44,6 +46,7 @@ export function App() {
           <Route path="ai-workflow-automation" element={<WorkflowAutomation />} />
           <Route path="about" element={<About />} />
           <Route path="contact" element={<Contact />} />
+          <Route path="portal" element={<Portal />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
